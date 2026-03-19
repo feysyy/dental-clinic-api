@@ -35,6 +35,12 @@ gem "thruster", require: false
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 gem "rack-cors"
 
+gem "devise"
+
+gem "devise-jwt"
+
+gem "jsonapi-serializer"
+
 gem "dotenv", groups: [ :development, :test ]
 
 group :development, :test do
