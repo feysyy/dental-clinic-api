@@ -10,9 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_19_051902) do
+ActiveRecord::Schema[8.0].define(version: 2026_04_06_135332) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "clinic_schedules", force: :cascade do |t|
+    t.integer "day_of_week", null: false
+    t.time "open_time", null: false
+    t.time "close_time", null: false
+    t.bigint "clinic_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["clinic_id", "day_of_week"], name: "index_clinic_schedules_on_clinic_id_and_day_of_week", unique: true
+    t.index ["clinic_id"], name: "index_clinic_schedules_on_clinic_id"
+  end
+
+  create_table "clinics", force: :cascade do |t|
+    t.text "name", null: false
+    t.text "address", null: false
+    t.string "phone_number", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -37,4 +56,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_19_051902) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["username"], name: "index_users_on_username", unique: true
   end
+
+  add_foreign_key "clinic_schedules", "clinics"
 end

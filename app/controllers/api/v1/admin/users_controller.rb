@@ -28,7 +28,7 @@ class Api::V1::Admin::UsersController < Api::V1::BaseController
       render json: {
         status: {
           code: 200,
-          message: "User deleted successfully."
+          message: "User has been deleted successfully."
         }
       }, status: :ok
     else
