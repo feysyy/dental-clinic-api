@@ -7,21 +7,19 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-nakpil_clinic = Clinic.new(
+nakpil_clinic = Clinic.find_or_create_by!(
   name: "Samon-Sy Dental Clinic Julio Nakpil Branch",
   address: "Julio Nakpil Leon St Manila",
   phone_number: "09497025666"
 )
 
-nakpil_clinic.save!
 
-mabini_clinic = Clinic.new(
+mabini_clinic = Clinic.find_or_create_by!(
   name: "Samon-Sy Dental Clinic Mabini Branch",
   address: "Mabini St Malate Manila",
   phone_number: "09763881152"
 )
 
-mabini_clinic.save!
 
 
 weekdays = %i[monday tuesday wednesday thursday friday]
