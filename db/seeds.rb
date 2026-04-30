@@ -27,34 +27,40 @@ saturday = :saturday
 
 ## Nakpil branch
 weekdays.each do |day|
-  ClinicSchedule.find_or_create_by!(
+  schedule = ClinicSchedule.find_or_create_by!(
     clinic: nakpil_clinic,
     day_of_week: day
-  ) do |schedule|
-    schedule.open_time = "7:00"
-    schedule.close_time = "17:00"
+  ) do |s|
+    s.open_time = "7:00"
+    s.close_time = "17:00"
   end
+
+  schedule.generate_slots
 end
 
-ClinicSchedule.find_or_create_by!(clinic: nakpil_clinic, day_of_week: saturday) do |schedule|
+nakpil_sat_sched = ClinicSchedule.find_or_create_by!(clinic: nakpil_clinic, day_of_week: saturday) do |schedule|
   schedule.open_time = "7:00"
   schedule.close_time = "13:00"
 end
 
-
+nakpil_sat_sched.generate_slots
 ## Mabini branch
 
 weekdays.each do |day|
-  ClinicSchedule.find_or_create_by!(
+  schedule = ClinicSchedule.find_or_create_by!(
     clinic: mabini_clinic,
     day_of_week: day
-  ) do |schedule|
-    schedule.open_time = "7:00"
-    schedule.close_time = "17:00"
+  ) do |s|
+    s.open_time = "7:00"
+    s.close_time = "17:00"
   end
+
+  schedule.generate_slots
 end
 
-ClinicSchedule.find_or_create_by!(clinic: mabini_clinic, day_of_week: saturday) do |schedule|
+mabini_sat_sched = ClinicSchedule.find_or_create_by!(clinic: mabini_clinic, day_of_week: saturday) do |schedule|
   schedule.open_time = "7:00"
   schedule.close_time = "13:00"
 end
+
+mabini_sat_sched.generate_slots
