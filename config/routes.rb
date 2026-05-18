@@ -27,4 +27,17 @@ Rails.application.routes.draw do
       end
     end
   end
+
+  #clinic
+  namespace :api do
+    namespace :v1 do
+      resources :clinics, only: [ :index, :show ] do 
+        resources :clinic_schedules, only: [ :index, :show ]
+      end
+
+      resources :clinic_schedules, only: [ :index, :show ] do 
+        resources :slots, only: [ :index, :show ]
+      end
+    end
+  end
 end
