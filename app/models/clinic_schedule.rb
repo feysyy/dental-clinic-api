@@ -30,4 +30,3 @@ class ClinicSchedule < ApplicationRecord
     end
   end
 end
-7
