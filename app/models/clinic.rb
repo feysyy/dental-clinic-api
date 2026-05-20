@@ -1,6 +1,5 @@
 class Clinic < ApplicationRecord
-  has_many :clinic_schedules
-  has_many :slots, through: :clinic_schedules
+  has_many :slots
 
   validates :name, :address, presence: true
   validates :phone_number,
