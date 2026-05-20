@@ -10,20 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_04_13_103602) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_20_091055) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
-
-  create_table "clinic_schedules", force: :cascade do |t|
-    t.integer "day_of_week", null: false
-    t.time "open_time", null: false
-    t.time "close_time", null: false
-    t.bigint "clinic_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["clinic_id", "day_of_week"], name: "index_clinic_schedules_on_clinic_id_and_day_of_week", unique: true
-    t.index ["clinic_id"], name: "index_clinic_schedules_on_clinic_id"
-  end
 
   create_table "clinics", force: :cascade do |t|
     t.text "name", null: false
@@ -39,8 +28,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_04_13_103602) do
     t.integer "capacity_points", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "clinic_schedule_id", null: false
-    t.index ["clinic_schedule_id"], name: "index_slots_on_clinic_schedule_id"
+    t.bigint "clinic_id", null: false
+    t.integer "day_of_week"
+    t.index ["clinic_id"], name: "index_slots_on_clinic_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -67,6 +57,5 @@ ActiveRecord::Schema[8.0].define(version: 2026_04_13_103602) do
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
-  add_foreign_key "clinic_schedules", "clinics"
-  add_foreign_key "slots", "clinic_schedules"
+  add_foreign_key "slots", "clinics"
 end
