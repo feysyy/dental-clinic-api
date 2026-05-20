@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     namespace :v1 do
       resources :clinics, only: [ :index, :show ] do 
         resources :clinic_schedules, only: [ :index, :show ]
+        resources :slots, only: [:index, :show]
       end
 
       resources :clinic_schedules, only: [ :index, :show ] do 
