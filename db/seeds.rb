@@ -12,20 +12,26 @@
 
 
 
-weekdays = %i[monday tuesday wednesday thursday friday]
-saturday = :saturday
+clinic_days = %i[monday tuesday wednesday thursday friday saturday]
+
 
 ## Nakpil branch
-Clinic.find_or_create_by!(
+nakpil_clinic = Clinic.find_or_create_by!(
   name: "Samon-Sy Dental Clinic Julio Nakpil Branch",
   address: "Julio Nakpil Leon St Manila",
   phone_number: "09497025666"
 )
 
 
+
 ## Mabini branch
-Clinic.find_or_create_by!(
+mabini_clinic = Clinic.find_or_create_by!(
   name: "Samon-Sy Dental Clinic Mabini Branch",
   address: "Mabini St Malate Manila",
   phone_number: "09763881152"
 )
+
+clinic_days.each do |day|
+  nakpil_clinic.generate_slots(day)
+  mabini_clinic.generate_slots(day)
+end
