@@ -1,0 +1,10 @@
+When creating appointment
+
+*Patient/User click the block or choose the date and slot - in request it will
+automatically set the appointment_date and slot_id based on the chosen block/date
+form the frontend UI
+
+--------
+When viewing the appointment made by the Patient
+
+*Patient need to enter the reference_code to view the appointment

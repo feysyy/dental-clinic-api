@@ -1,5 +1,6 @@
 class Slot < ApplicationRecord
   belongs_to :clinic
+  has_many :appointments
 
   enum :day_of_week, {
     sunday: 0,
