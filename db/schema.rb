@@ -10,9 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_20_091055) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_27_104607) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "appointments", force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "slot_id", null: false
+    t.string "first_name", null: false
+    t.string "last_name", null: false
+    t.string "contact_number", null: false
+    t.date "appointment_date", null: false
+    t.integer "status", default: 0, null: false
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "reference_code", null: false
+    t.index ["reference_code"], name: "index_appointments_on_reference_code", unique: true
+    t.index ["slot_id"], name: "index_appointments_on_slot_id"
+    t.index ["user_id"], name: "index_appointments_on_user_id"
+  end
 
   create_table "clinics", force: :cascade do |t|
     t.text "name", null: false
@@ -57,5 +74,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_20_091055) do
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
+  add_foreign_key "appointments", "slots"
+  add_foreign_key "appointments", "users"
   add_foreign_key "slots", "clinics"
 end
