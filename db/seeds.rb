@@ -8,6 +8,21 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+admin_one = User.new(
+  email: "admin_one@gmail.com",
+  username: "admin_one",
+  password: "123123",
+  password_confirmation: "123123",
+  birthdate: "1990-03-10",
+  first_name: "one",
+  last_name: "admin",
+  contact_number: "09763881152",
+  gender: "male",
+  address: "malolos bulacan",
+  role: "admin"
+)
+
+admin_one.save!
 
 
 

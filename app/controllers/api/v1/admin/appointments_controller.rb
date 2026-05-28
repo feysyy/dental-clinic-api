@@ -7,7 +7,13 @@ class Api::V1::Admin::AppointmentsController < Api::V1::BaseController
     
     return render_error("Invalid date") unless date
 
-    appointments = Appointment.where(appointment_date: date)
+    appointments = Appointment.where(
+      appointment_date: date,
+      clinic_id: params[:clinic_id]
+    )
+
+    appointments = appointments.where(status: params[:status]) if params[:status].present?
+    
     render_resource(appointments, serializer: AppointmentSerializer)
   end
 
