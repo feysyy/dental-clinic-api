@@ -2,6 +2,7 @@ class Appointment < ApplicationRecord
   belongs_to :user, optional: true
   belongs_to :slot
   belongs_to :clinic
+  belongs_to :service
 
   enum :status, {
     pending: 0,
