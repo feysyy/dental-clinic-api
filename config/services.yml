@@ -1,0 +1,29 @@
+- name: "General Cleaning"
+  description: "General check-up + cleaning"
+  amount: 500
+  points: 1
+
+- name: "Brace Adjustment"
+  description: "Monthly adjustment, Php 500 per set, Php 1000 up and down"
+  amount: 500
+  points: 1
+
+- name: "Tooth extraction"
+  description: "Cleaning + extracting tooth"
+  amount: 1000
+  points: 2
+
+- name: "Pasta"
+  description: "Fixing teeth with pasta"
+  amount: 500
+  points: 2
+
+- name: "Medical for Work"
+  description: "All in package for dental medical check up"
+  amount: 1500
+  points: 3
+
+- name: "Root Canal"
+  description: "Root Canal treatment"
+  amount: 2500
+  points: 3

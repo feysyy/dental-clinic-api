@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_28_091029) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_29_084639) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -27,8 +27,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_28_091029) do
     t.datetime "updated_at", null: false
     t.string "reference_code", null: false
     t.bigint "clinic_id", null: false
+    t.bigint "service_id", null: false
     t.index ["clinic_id"], name: "index_appointments_on_clinic_id"
     t.index ["reference_code"], name: "index_appointments_on_reference_code", unique: true
+    t.index ["service_id"], name: "index_appointments_on_service_id"
     t.index ["slot_id"], name: "index_appointments_on_slot_id"
     t.index ["user_id"], name: "index_appointments_on_user_id"
   end
@@ -37,6 +39,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_28_091029) do
     t.text "name", null: false
     t.text "address", null: false
     t.string "phone_number", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "services", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description", null: false
+    t.integer "amount", null: false
+    t.integer "points", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -77,6 +88,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_28_091029) do
   end
 
   add_foreign_key "appointments", "clinics"
+  add_foreign_key "appointments", "services"
   add_foreign_key "appointments", "slots"
   add_foreign_key "appointments", "users"
   add_foreign_key "slots", "clinics"

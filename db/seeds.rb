@@ -8,6 +8,7 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+# admin accounts -----------
 admin_one = User.new(
   email: "admin_one@gmail.com",
   username: "admin_one",
@@ -24,11 +25,27 @@ admin_one = User.new(
 
 admin_one.save!
 
+admin_two = User.new(
+  email: "admin_two@gmail.com",
+  username: "admin_two",
+  password: "123123",
+  password_confirmation: "123123",
+  birthdate: "1990-03-10",
+  first_name: "two",
+  last_name: "admin",
+  contact_number: "09763881152",
+  gender: "female",
+  address: "malolos bulacan",
+  role: "admin"
+)
 
+admin_two.save!
 
+# admin accounts ---------------
 
-clinic_days = %i[monday tuesday wednesday thursday friday saturday]
+###################
 
+# clinic ----------------------
 
 ## Nakpil branch
 nakpil_clinic = Clinic.find_or_create_by!(
@@ -45,8 +62,36 @@ mabini_clinic = Clinic.find_or_create_by!(
   address: "Mabini St Malate Manila",
   phone_number: "09763881152"
 )
+# clinic -----------------
+
+######################
+
+#slots --------------------------
+
+clinic_days = %i[monday tuesday wednesday thursday friday saturday]
 
 clinic_days.each do |day|
   nakpil_clinic.generate_slots(day)
   mabini_clinic.generate_slots(day)
 end
+
+#slots --------------------------
+
+#######################
+
+# services --------------------
+services = YAML.safe_load(
+  File.read(Rails.root.join("config/services.yml"))
+)
+
+services.each do |service_data|
+  service = Service.find_or_initialize_by(name: service_data["name"])
+
+  service.update!(
+    description: service_data["description"],
+    amount: service_data["amount"],
+    points: service_data["points"]
+  )
+end
+
+# services --------------------
