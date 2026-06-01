@@ -17,7 +17,6 @@ class Api::V1::AppointmentsController < Api::V1::BaseController
     # line 17 same as set_slot but since slot will be used on create only
     # better to just add the line here in line 19
     slot = Slot.find(appointment_params[:slot_id])
-
     appointment = Appointment.new(appointment_params)
     # Since slot already has clinic id we will use it to assign clinic id
     # to appointmnet using slot.clinic_id
@@ -53,6 +52,7 @@ class Api::V1::AppointmentsController < Api::V1::BaseController
       :appointment_date,
       :description,
       :slot_id,
+      :service_id,
       :status
     )
   end
