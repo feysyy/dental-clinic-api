@@ -4,6 +4,11 @@ When creating appointment
 automatically set the appointment_date and slot_id based on the chosen block/date
 form the frontend UI
 
+*slot_id is set via frontend request
+*clinic_id is automatically set by backend via slot because slot belongs to clinic and can just look up slot's clinic id
+*service_id is set via frontend request(doens't to set it via create since it will be set on frontend and permitted via params.permit())
+
+
 --------
 When viewing the appointment made by the Patient
 
