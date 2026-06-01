@@ -3,10 +3,20 @@
   amount: 500
   points: 1
 
-- name: "Brace Adjustment"
-  description: "Monthly adjustment, Php 500 per set, Php 1000 up and down"
+- name: "Upper Brace Adjustment"
+  description: "Monthly brace adjustment for upper teeth brace"
   amount: 500
   points: 1
+
+- name: "Lower Brace Adjustment"
+  description: "Monthly brace adjustment for lower teeth brace"
+  amount: 500
+  points: 1
+
+- name: "Lower & Upper Brace Adjustment"
+  description: "Monthly braces adjustment for both teeth"
+  amount: 1000
+  points: 2
 
 - name: "Tooth extraction"
   description: "Cleaning + extracting tooth"
