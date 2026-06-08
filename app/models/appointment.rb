@@ -3,6 +3,7 @@ class Appointment < ApplicationRecord
   belongs_to :slot
   belongs_to :clinic
   belongs_to :service
+  has_many :procedures
 
   enum :status, {
     pending: 0,
