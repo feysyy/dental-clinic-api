@@ -1,5 +1,5 @@
 class Service < ApplicationRecord
   has_many :appointments
-
-  validates :name, :description, :amount, :points, presence: true
+  has_many :procedure
+  validates :name, :amount, :points, presence: true
 end
