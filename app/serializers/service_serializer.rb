@@ -3,7 +3,6 @@ class ServiceSerializer
 
   attributes  :id,
               :name,
-              :description,
               :amount,
               :points
 end

@@ -17,7 +17,7 @@ admin_one = User.new(
   birthdate: "1990-03-10",
   first_name: "one",
   last_name: "admin",
-  contact_number: "09763881152",
+  contact_number: "09762881152",
   gender: "male",
   address: "malolos bulacan",
   role: "admin"
@@ -88,7 +88,6 @@ services.each do |service_data|
   service = Service.find_or_initialize_by(name: service_data["name"])
 
   service.update!(
-    description: service_data["description"],
     amount: service_data["amount"],
     points: service_data["points"]
   )

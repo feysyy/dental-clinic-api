@@ -1,5 +1,4 @@
 class Procedure < ApplicationRecord
   belongs_to :appointment
-
-  validates :description, :dentist_name, presence: true
+  belongs_to :service
 end

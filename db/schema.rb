@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_01_110755) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_08_092025) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -44,17 +44,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_110755) do
   end
 
   create_table "procedures", force: :cascade do |t|
-    t.text "description", null: false
-    t.string "dentist_name", null: false
+    t.text "description"
+    t.string "dentist_name"
     t.bigint "appointment_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "service_id", null: false
     t.index ["appointment_id"], name: "index_procedures_on_appointment_id"
+    t.index ["service_id"], name: "index_procedures_on_service_id"
   end
 
   create_table "services", force: :cascade do |t|
     t.string "name", null: false
-    t.text "description", null: false
     t.integer "amount", null: false
     t.integer "points", null: false
     t.datetime "created_at", null: false
@@ -90,6 +91,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_110755) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "jti", null: false
+    t.index ["contact_number"], name: "index_users_on_contact_number", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["jti"], name: "index_users_on_jti", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -101,5 +103,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_110755) do
   add_foreign_key "appointments", "slots"
   add_foreign_key "appointments", "users"
   add_foreign_key "procedures", "appointments"
+  add_foreign_key "procedures", "services"
   add_foreign_key "slots", "clinics"
 end

@@ -1,4 +1,4 @@
-class AppointmentSerializer
+class AppointmentIndexSerializer
   include JSONAPI::Serializer
 
   # attribute :clinic_id do |appointment|
@@ -12,11 +12,10 @@ class AppointmentSerializer
     amount: appointment.service.amount,
     points: appointment.service.points
   }
-end
+  end
   
   attributes  :id,
               :slot_id,
-              # :service_id,
               :clinic_id,
               :first_name,
               :last_name,
@@ -25,6 +24,4 @@ end
               :description,
               :status,
               :reference_code
-
- 
 end

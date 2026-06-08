@@ -14,16 +14,16 @@ class Api::V1::Admin::AppointmentsController < Api::V1::BaseController
 
     appointments = appointments.where(status: params[:status]) if params[:status].present?
     
-    render_resource(appointments, serializer: AppointmentSerializer)
+    render_resource(appointments, serializer: AppointmentIndexSerializer)
   end
 
   def show
-    render_resource(@appointment, serializer: AppointmentSerializer)
+    render_resource(@appointment, serializer: AppointmentShowSerializer)
   end
 
   def update
     if @appointment.update(appointment_params)
-      render_resource(@appointment, serializer: AppointmentSerializer)
+      render_resource(@appointment, serializer: AppointmentIndexSerializer)
     else 
       render_error(@appointment.errors.full_messages)
     end
