@@ -16,6 +16,8 @@ class User < ApplicationRecord
   validates :role, inclusion: { in: roles.keys }
   validates :gender, inclusion: { in: genders.keys }
   validates :contact_number,
-            presence: true, format: { with: /\A09\d{9}\z/,
+            presence: true, 
+            uniqueness: { message: "has already been taken" },
+            format: { with: /\A09\d{9}\z/,
             message: "must be a valid 11-digit PH number starting with 09" }
 end
