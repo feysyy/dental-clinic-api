@@ -1,12 +1,12 @@
 class Api::V1::User::AppointmentsController < Api::V1::BaseController
   def index
     appointments = current_user.appointments
-    render_resource(appointments, serializer: AppointmentSerializer)
+    render_resource(appointments, serializer: AppointmentIndexSerializer)
   end
 
 
   def show
     appointment = current_user.appointments.find(params[:id])
-    render_resource(appointment, serializer: AppointmentSerializer)
+    render_resource(appointment, serializer: AppointmentShowSerializer)
   end
 end

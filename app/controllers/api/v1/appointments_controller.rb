@@ -10,7 +10,7 @@ class Api::V1::AppointmentsController < Api::V1::BaseController
 
   def show
     appointment = Appointment.find_by!(reference_code: params[:reference_code])
-    render_resource(appointment, serializer: AppointmentSerializer)
+    render_resource(appointment, serializer: AppointmentShowSerializer)
   end
 
   def create
@@ -24,7 +24,7 @@ class Api::V1::AppointmentsController < Api::V1::BaseController
     appointment.clinic_id = slot.clinic_id
 
     if appointment.save
-      render_resource(appointment, status: :created, serializer: AppointmentSerializer)
+      render_resource(appointment, status: :created, serializer: AppointmentIndexSerializer)
     else
       render_error(appointment.errors.full_messages)
     end
