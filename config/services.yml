@@ -1,39 +1,31 @@
 - name: "General Cleaning"
-  description: "General check-up + cleaning"
   amount: 500
   points: 1
 
 - name: "Upper Brace Adjustment"
-  description: "Monthly brace adjustment for upper teeth brace"
   amount: 500
   points: 1
 
 - name: "Lower Brace Adjustment"
-  description: "Monthly brace adjustment for lower teeth brace"
   amount: 500
   points: 1
 
 - name: "Lower & Upper Brace Adjustment"
-  description: "Monthly braces adjustment for both teeth"
   amount: 1000
   points: 2
 
 - name: "Tooth extraction"
-  description: "Cleaning + extracting tooth"
   amount: 1000
   points: 2
 
 - name: "Pasta"
-  description: "Fixing teeth with pasta"
   amount: 500
   points: 2
 
 - name: "Medical for Work"
-  description: "All in package for dental medical check up"
   amount: 1500
   points: 3
 
 - name: "Root Canal"
-  description: "Root Canal treatment"
   amount: 2500
   points: 3
