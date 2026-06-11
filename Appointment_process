@@ -1,6 +1,10 @@
 When creating appointment
 
-*Patient/User click the block or choose the date and slot - in request it will
+*Patient/User will click book/schedule now > will show form > choose date > choose services > 
+after choosing a service it will show all the slots that has the capacity for that service's points >
+will choose slot and fill up the form >
+
+ - in request it will
 automatically set the appointment_date and slot_id based on the chosen block/date
 form the frontend UI
 
