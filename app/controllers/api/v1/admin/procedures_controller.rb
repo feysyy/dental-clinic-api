@@ -1,4 +1,5 @@
 class Api::V1::Admin::ProceduresController < Api::V1::BaseController
+  before_action :authorize_admin!
   before_action :set_appointment, only: [ :create ]
   def create
     procedure = @appointment.procedures.new(procedure_params)

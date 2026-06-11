@@ -1,4 +1,5 @@
 class Api::V1::Admin::UsersController < Api::V1::BaseController
+  before_action :authorize_admin!
   before_action :set_user, only: [ :show, :destroy ]
 
   def index
