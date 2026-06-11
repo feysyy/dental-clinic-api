@@ -12,7 +12,8 @@ class Appointment < ApplicationRecord
   }
 
   before_validation :generate_reference_code, on: :create
-  
+  validate :slot_capacity
+
   validates :first_name, :last_name, :appointment_date, presence: true
   validates :contact_number,
             presence: true, format: { with: /\A09\d{9}\z/,
@@ -25,4 +26,19 @@ class Appointment < ApplicationRecord
       break unless Appointment.exists?(reference_code: reference_code)
     end
   end
+
+  private
+
+  def slot_capacity
+    max_capacity = 3
+    used_points = 
+      Appointment.where(slot: slot, appointment_date: appointment_date)
+      .joins(:service)
+      .sum("services.points")
+
+    if used_points + service.points > max_capacity
+      errors.add(:slot, "is full")
+    end
+  end
+  
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_08_092025) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_11_104132) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -65,7 +65,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_08_092025) do
   create_table "slots", force: :cascade do |t|
     t.time "start_time", null: false
     t.time "end_time", null: false
-    t.integer "capacity_points", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "clinic_id", null: false
