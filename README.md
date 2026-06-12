@@ -117,3 +117,13 @@ POST /api/v1/admin/appointments/:appointment_id/procedures
 * Cancelled appointment demerit system
 
 * Deposit system for appointment reservation
+
+
+### Admin accounts
+Admin 1:
+  email: admin_one@gmail.com
+  password: 123123
+
+Admin 2:
+  email: admin_two@gmail.com
+  password: 123123
