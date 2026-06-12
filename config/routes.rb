@@ -40,10 +40,11 @@ Rails.application.routes.draw do
         resources :slots, only: [ :index, :show ]
       end
 
-      resources :appointments, only: [ :index, :create, :update ]
+      resources :appointments, 
+                param: :reference_code,
+                only: [ :index, :create, :show, :destroy ]
+                
       resources :services, only: [ :index ]
-      # get "appointments/:reference_code", to: "appointments#show_by_code"
-      resources :appointments, param: :reference_code, only: [ :show ] #same as line 43
     end
   end
 
