@@ -12,5 +12,5 @@ class Slot < ApplicationRecord
     saturday: 6
   }
 
-  validates :start_time, :end_time, :capacity_points, :day_of_week, presence: true
+  validates :start_time, :end_time, :day_of_week, presence: true
 end
